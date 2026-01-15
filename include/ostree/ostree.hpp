@@ -154,7 +154,7 @@ namespace ostree {
 
     int get_root_dfd() { return ostree_repo_get_dfd(self); }
     Result<FileDescriptor> get_fd(std::string_view csum, std::string_view type);
-    Result<FileDescriptor> get_fd(std::string const& path, int open_flags);
+    Result<FileDescriptor> get_fd(std::string const& path, int open_flags, mode_t mode = 0755);
 
     ObjectPtr<::OstreeRepo> self;
     std::string default_dir_meta;

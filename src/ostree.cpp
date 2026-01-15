@@ -134,9 +134,9 @@ namespace ostree {
     return get_fd(fmt::format("objects/{}/{}.{}", csum.substr(0, 2), csum.substr(2), type), O_RDONLY);
   }
 
-  Result<FileDescriptor> Repo::get_fd(std::string const& path, int open_flags) {
+  Result<FileDescriptor> Repo::get_fd(std::string const& path, int open_flags, mode_t mode) {
     int root = ostree_repo_get_dfd(self);
-    int ret = openat(root, path.c_str(), open_flags);
+    int ret = openat(root, path.c_str(), open_flags, mode);
     if (ret < 0)
       return std::unexpected(fmt::format("openat failed {}", errno));
     return FileDescriptor{ret};
