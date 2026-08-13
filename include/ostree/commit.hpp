@@ -13,7 +13,7 @@ namespace ostree {
 
     Repo* repo;
     std::optional<OstreeRepoCommitTraverseIter> _self;
-    OstreeRepoCommitIterResult next;
+    OstreeRepoCommitIterResult next = OSTREE_REPO_COMMIT_ITER_RESULT_ERROR;
 
     CommitIter(Repo* repo): repo(repo) { _self.emplace(); }
     CommitIter(CommitIter const&) = delete;
@@ -30,7 +30,7 @@ namespace ostree {
     CommitIter& operator++() {
       next = ostree_repo_commit_traverse_iter_next(self(), nullptr, nullptr);
       return *this;
-    };
+    }
 
     value_type operator*();
     void operator++(int) { ++*this; }

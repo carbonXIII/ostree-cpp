@@ -3,6 +3,7 @@ project(ostree-cpp)
 
 set(CMAKE_CXX_STANDARD 23)
 
+find_package(fmt)
 find_package(PkgConfig)
 
 pkg_search_module(giomm REQUIRED "giomm-2.4" IMPORTED_TARGET)
@@ -12,7 +13,7 @@ pkg_search_module(ostree REQUIRED "ostree-1" IMPORTED_TARGET)
 add_library(ostree ALIAS PkgConfig::ostree)
 
 add_library(ostree-cpp STATIC src/ostree.cpp src/commit.cpp)
-target_link_libraries(ostree-cpp PUBLIC giomm ostree)
+target_link_libraries(ostree-cpp PUBLIC giomm ostree fmt)
 
 target_include_directories(ostree-cpp PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

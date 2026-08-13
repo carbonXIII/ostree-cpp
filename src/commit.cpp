@@ -1,5 +1,7 @@
 #include <ostree/commit.hpp>
 
+#include <fmt/format.h>
+
 namespace ostree {
   CommitIter::value_type CommitIter::operator*() {
     char* out_name {};

@@ -1,6 +1,7 @@
 #include <ostree/ostree.hpp>
 
 #include "fcntl.h"
+#include <fmt/format.h>
 #include <giomm/init.h>
 #include <giomm/file.h>
 #include <glibmm/variant.h>
