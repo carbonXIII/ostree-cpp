@@ -21,5 +21,6 @@ struct FileInfo {
 
   std::string name;
 
-  bool is_link() { return (mode & S_IFMT) == S_IFLNK; }
+  bool is_link() const { return (mode & S_IFMT) == S_IFLNK; }
+  bool is_dir() const { return (mode & S_IFMT) == S_IFDIR; }
 };

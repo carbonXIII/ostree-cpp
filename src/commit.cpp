@@ -131,6 +131,10 @@ namespace ostree {
     return *_info;
   }
 
+  Result<File> Commit::get_file(std::string const& csum) {
+    return File(repo, {}, csum);
+  }
+
   CommitIter Commit::begin() {
     CommitIter ret(repo);
     ostree_repo_commit_traverse_iter_init_commit(ret, repo->self, self, OSTREE_REPO_COMMIT_TRAVERSE_FLAG_NONE, nullptr);

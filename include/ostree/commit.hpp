@@ -37,6 +37,9 @@ namespace ostree {
     bool operator==(sentinel_type const&) {
       return next == OSTREE_REPO_COMMIT_ITER_RESULT_END;
     }
+    operator bool() {
+      return next != OSTREE_REPO_COMMIT_ITER_RESULT_END;
+    }
   };
 
   struct Directory {
@@ -81,6 +84,8 @@ namespace ostree {
     Commit(Commit&& o): repo(std::exchange(o.repo, nullptr)), self(FORWARD(o.self)) {}
 
     static Result<Commit> get(Repo* repo, std::string const& csum);
+
+    Result<File> get_file(std::string const& csum);
 
     CommitIter begin();
     CommitIter::sentinel_type end() { return {}; }
