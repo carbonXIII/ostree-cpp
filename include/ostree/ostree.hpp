@@ -123,6 +123,7 @@ namespace ostree {
   struct FileDescriptor {
     int fd = -1;
 
+    operator bool() const { return fd != -1; }
     operator int() const { return fd; }
     int release() { return std::exchange(fd, -1); }
 
@@ -131,6 +132,11 @@ namespace ostree {
     FileDescriptor(FileDescriptor const&) = delete;
     FileDescriptor(FileDescriptor&& o) : fd(o.release()) {}
     ~FileDescriptor() { if (fd >= 0) close(fd); }
+
+    FileDescriptor& operator=(FileDescriptor&& o) {
+      if (fd >= 0) close(fd); fd = o.release();
+      return *this;
+    }
   };
 
   struct Commit;
